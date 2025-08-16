@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nepali Festival Countdown — 2082 BS</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ffecd2; --bg2:#fcb69f;
+    --card:rgba(255,255,255,.18);
+    --stroke:rgba(255,255,255,.45);
+    --text:#18181b; --muted:#5b5b66;
+    --accent:#ff4d6d; --accent-2:#ff8fab;
+    --glow:rgba(255,77,109,.5);
+  }
+  body[data-theme="dashain"]{ --accent:#ff5e00; --accent-2:#ffc300; --bg1:#fff1d6; --bg2:#ffd7a8; --glow:rgba(255,116,0,.5);}
+  body[data-theme="tihar"]{ --accent:#f59e0b; --accent-2:#f97316; --bg1:#fff7e6; --bg2:#ffe0b2; --glow:rgba(245,158,11,.5);}
+  body[data-theme="shivaratri"]{ --accent:#6d28d9; --accent-2:#8b5cf6; --bg1:#e9e7ff; --bg2:#d6ccff; --glow:rgba(109,40,217,.45);}
+  body[data-theme="holi"]{ --accent:#22c55e; --accent-2:#06b6d4; --bg1:#e0ffef; --bg2:#d0fbff; --glow:rgba(6,182,212,.45);}
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--text);
+    background: radial-gradient(1200px 900px at 20% -10%, var(--bg2), transparent 70%),
+                radial-gradient(1000px 800px at 120% 20%, var(--bg1), transparent 60%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow-x:hidden;
+  }
+  .blob,.blob2{
+    position:fixed; inset:auto auto -10% -10%;
+    width:60vmax; height:60vmax; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent-2), transparent 55%);
+    filter: blur(60px); opacity:.35; z-index:-2; animation: float1 18s ease-in-out infinite;
+  }
+  .blob2{ left:auto; right:-15%; bottom:-15%; background: radial-gradient(circle at 70% 70%, var(--accent), transparent 55%); animation: float2 22s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6%, -3%) scale(1.1)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%, 4%) scale(1.05)}}
+
+  header{
+    max-width:1100px; margin:24px auto 8px; padding:0 20px;
+    display:flex; gap:16px; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; gap:12px; align-items:center}
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;color:white;font-weight:800;box-shadow:0 10px 25px var(--glow);
+  }
+  .brand h1{font-size:1.2rem; margin:0; line-height:1.1}
+  .muted{color:var(--muted); font-weight:500; font-size:.9rem}
+
+  .toolbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .select{
+    position:relative;
+    background:var(--card); border:1px solid var(--stroke); backdrop-filter: blur(10px);
+    border-radius:14px; padding:10px 14px; display:flex; align-items:center; gap:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+  }
+  select{ appearance:none; border:none; background:transparent; color:var(--text); font-weight:600; outline:none; padding-right:26px; }
+  .select:after{ content:"▾"; position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:.9rem; }
+  .chip{ padding:6px 10px; border-radius:999px; border:1px dashed var(--stroke); background:rgba(255,255,255,.35); font-size:.85rem; font-weight:600; }
+
+  main{
+    max-width:1100px; margin:18px auto 50px; padding:0 20px;
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:20px;
+  }
+  @media (max-width:920px){ main{ grid-template-columns:1fr; } }
+
+  .card{ background:var(--card); border:1px solid var(--stroke); backdrop-filter: blur(16px);
+    border-radius:22px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,.10); }
+  .hero{ position:relative; overflow:hidden; padding:26px; display:flex; flex-direction:column; gap:8px; min-height:180px; }
+  .hero h2{margin:0; font-size:2rem; letter-spacing:.2px}
+  .hero .bs{font-weight:700; color:var(--accent)}
+  .hero .ad{color:var(--muted); font-weight:600}
+  .emoji-burst{position:absolute; right:18px; top:18px; font-size:40px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.18));}
+
+  .tiles{display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:12px;}
+  @media (max-width:520px){ .tiles{grid-template-columns: repeat(2,1fr);} }
+  .tile{ position:relative; text-align:center; border-radius:18px; padding:16px 12px; border:1px solid var(--stroke);
+    background:linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.35));
+    transition: transform .15s ease, box-shadow .15s ease; }
+  .tile:hover{ transform: translateY(-2px); box-shadow:0 12px 24px rgba(0,0,0,.08); }
+  .tile .num{ font-size:2.2rem; font-weight:800; letter-spacing:.5px;}
+  .tile .lbl{ color:var(--muted); font-weight:700; letter-spacing:1px; text-transform:uppercase; font-size:.78rem}
+
+  .aside{ display:grid; gap:16px; }
+  .ring-wrap{ display:flex; align-items:center; justify-content:center; padding:10px 0 4px;}
+  .ring{ width:220px; height:220px; position:relative; }
+  .ring svg{transform:rotate(-90deg)}
+  .ring .center{ position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+  .ring .center .big{ font-size:1.8rem; font-weight:800}
+  .ring .center .small{ color:var(--muted); font-weight:600}
+
+  .legend{ display:flex; gap:12px; flex-wrap:wrap; }
+  .legend .chip{ background:rgba(255,255,255,.5); }
+
+  footer{max-width:1100px; margin:0 auto 30px; padding:0 20px; display:flex; gap:10px; align-items:center; justify-content:space-between; color:var(--muted)}
+  .hint{font-size:.9rem}
+  .btn{ border:none; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white;
+    box-shadow:0 10px 24px var(--glow); transition:transform .12s ease; }
+  .btn:active{transform: translateY(1px) scale(.99)}
+  #confetti{ position:fixed; inset:0; pointer-events:none; z-index:10 }
+</style>
+</head>
+<body data-theme="dashain" aria-live="polite">
+<canvas id="confetti"></canvas>
+<div class="blob"></div><div class="blob2"></div>
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">NF</div>
+    <div>
+      <h1 style="margin:0">Nepali Festival Countdown</h1>
+      <div class="muted">2082 BS • joyful & vibrant</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="select" title="Choose festival">
+      <span aria-hidden="true">🎉</span>
+      <select id="festival" aria-label="Select festival"></select>
+    </div>
+    <div class="chip" id="zoneChip" title="Time zone">Nepal Time (UTC+05:45)</div>
+  </div>
+</header>
+
+<main>
+  <section class="card hero" aria-live="polite">
+    <div class="emoji-burst" id="emoji">🪔</div>
+    <h2 id="title">Dashain (Tika)</h2>
+    <div class="muted" id="desc">Festival countdown for 2082 BS</div>
+    <div class="legend" style="margin-top:10px">
+      <div class="chip">BS: <span class="bs" id="bsDate">Ashwin 16, 2082</span></div>
+      <div class="chip">AD: <span class="ad" id="adDate">October 2, 2025</span></div>
+    </div>
+
+    <div class="tiles" role="group" aria-label="time left">
+      <div class="tile" aria-label="days left"><div class="num" id="d">0</div><div class="lbl">Days</div></div>
+      <div class="tile" aria-label="hours left"><div class="num" id="h">0</div><div class="lbl">Hours</div></div>
+      <div class="tile" aria-label="minutes left"><div class="num" id="m">0</div><div class="lbl">Minutes</div></div>
+      <div class="tile" aria-label="seconds left"><div class="num" id="s">0</div><div class="lbl">Seconds</div></div>
+    </div>
+  </section>
+
+  <aside class="aside">
+    <section class="card">
+      <h3 style="margin:0 0 6px">Progress</h3>
+      <div class="muted" style="margin-bottom:8px" id="leftLabel">time remaining</div>
+      <div class="ring-wrap">
+        <div class="ring" aria-hidden="true">
+          <svg width="220" height="220">
+            <defs>
+              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--accent)"/>
+                <stop offset="100%" stop-color="var(--accent-2)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="20"/>
+            <!-- initial values will be updated in JS -->
+            <circle id="arc" cx="110" cy="110" r="96" fill="none" stroke="url(#grad)" stroke-linecap="round" stroke-width="20" stroke-dasharray="603" stroke-dashoffset="603"/>
+          </svg>
+          <div class="center">
+            <div class="big" id="pct">0%</div>
+            <div class="small"><span id="fromDate">Today</span> → <span id="toDate">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0 0 6px">About</h3>
+      <p class="muted" style="margin:0">
+        Themes adapt to each festival. When the timer hits zero, enjoy a confetti burst 🎊
+      </p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="hint">Tip: press <b>↑/↓</b> to switch festivals.</div>
+  <button class="btn" id="shareBtn" aria-label="Share countdown">Share</button>
+</footer>
+
+<script>
+/* ---------- Data ---------- */
+const festivals = [
+  { id:"dashain_start", title:"Dashain (Ghatasthapana)", emoji:"🪔", theme:"dashain", bs:"Ashwin 6, 2082",  adISO:"2025-09-22T00:00:00+05:45", note:"Start of Dashain" },
+  { id:"dashain_tika",  title:"Dashain (Tika • Bijaya Dashami)", emoji:"🎋", theme:"dashain", bs:"Ashwin 16, 2082", adISO:"2025-10-02T00:00:00+05:45", note:"Main tika day" },
+  { id:"tihar1", title:"Tihar — Kag Tihar",   emoji:"🕊️", theme:"tihar", bs:"Kartik 2, 2082", adISO:"2025-10-18T00:00:00+05:45" },
+  { id:"tihar2", title:"Tihar — Kukur Tihar", emoji:"🐶", theme:"tihar", bs:"Kartik 3, 2082", adISO:"2025-10-19T00:00:00+05:45" },
+  { id:"tihar3", title:"Tihar — Laxmi Puja",  emoji:"🪔", theme:"tihar", bs:"Kartik 4, 2082", adISO:"2025-10-20T00:00:00+05:45" },
+  { id:"tihar4", title:"Tihar — Mha Puja",    emoji:"🫶", theme:"tihar", bs:"Kartik 5, 2082", adISO:"2025-10-21T00:00:00+05:45" },
+  { id:"tihar5", title:"Tihar — Bhai Tika",   emoji:"🧿", theme:"tihar", bs:"Kartik 6, 2082", adISO:"2025-10-22T00:00:00+05:45" },
+  { id:"shivaratri", title:"Maha Shivaratri",  emoji:"🕉️", theme:"shivaratri", bs:"Falgun 3, 2082", adISO:"2026-02-15T00:00:00+05:45" },
+  { id:"holi_hill",  title:"Holi (Hill/Inner Terai)", emoji:"🎨", theme:"holi", bs:"Falgun 18, 2082", adISO:"2026-03-02T00:00:00+05:45" },
+  { id:"holi_terai", title:"Holi (Terai)",     emoji:"🌈", theme:"holi", bs:"Falgun 19, 2082", adISO:"2026-03-03T00:00:00+05:45" },
+];
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const nepOffsetMin = 5*60 + 45; // +05:45
+function nowNepal(){
+  const utc = new Date();
+  const utcMs = utc.getTime() + utc.getTimezoneOffset()*60000;
+  return new Date(utcMs + nepOffsetMin*60000);
+}
+const formatAD = d => new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'long',day:'numeric', timeZone:'Asia/Kathmandu'}).format(d);
+const parseNepalISO = iso => new Date(iso);
+
+/* ---------- Populate selector ---------- */
+const sel = $('#festival');
+festivals.forEach(f=>{
+  const o = document.createElement('option');
+  o.value = f.id; o.textContent = `${f.title} — ${f.bs}`;
+  sel.appendChild(o);
+});
+sel.value = 'dashain_tika';
+
+/* ---------- Bind UI ---------- */
+const titleEl=$('#title'), bsEl=$('#bsDate'), adEl=$('#adDate'), descEl=$('#desc'), emojiEl=$('#emoji');
+const dEl=$('#d'), hEl=$('#h'), mEl=$('#m'), sEl=$('#s');
+const arc=$('#arc'), pctEl=$('#pct'), fromEl=$('#fromDate'), toEl=$('#toDate'), leftLbl=$('#leftLabel');
+
+let active = festivals.find(f=>f.id===sel.value);
+
+/* FIX: anchor a baseline start time that stays constant until you switch festival */
+let baselineStartMs = nowNepal().getTime();  // <— page-load baseline
+
+applyTheme(active);
+tick(true);
+
+sel.addEventListener('change', ()=>{
+  active = festivals.find(f=>f.id===sel.value);
+  baselineStartMs = nowNepal().getTime();   // FIX: reset baseline on selection change
+  applyTheme(active, true);
+  tick(true);
+});
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+    e.preventDefault();
+    const idx = festivals.findIndex(f=>f.id===sel.value);
+    const next = e.key==='ArrowDown' ? Math.min(idx+1, festivals.length-1) : Math.max(idx-1,0);
+    sel.value = festivals[next].id; sel.dispatchEvent(new Event('change'));
+  }
+});
+
+/* ---------- Theme / content ---------- */
+function applyTheme(f, animate=false){
+  document.body.setAttribute('data-theme', f.theme);
+  titleEl.textContent = f.title;
+  bsEl.textContent = f.bs;
+  const target = parseNepalISO(f.adISO);
+  adEl.textContent = formatAD(target);
+  descEl.textContent = f.note ? f.note : 'Festival countdown for 2082 BS';
+  emojiEl.textContent = f.emoji;
+  toEl.textContent = formatAD(target);
+  fromEl.textContent = formatAD(new Date(baselineStartMs)); // FIX: show anchored baseline
+  if(animate){
+    emojiEl.style.transform='scale(1.25)'; emojiEl.style.transition='transform .2s ease';
+    requestAnimationFrame(()=> setTimeout(()=> emojiEl.style.transform='', 220));
+  }
+}
+
+/* ---------- Countdown loop ---------- */
+let confettiPlayedFor = new Set();
+
+function tick(){
+  const targetMs = parseNepalISO(active.adISO).getTime();
+  const nowMs = nowNepal().getTime();
+  const diff = Math.max(targetMs - nowMs, 0);
+
+  const sec = Math.floor(diff/1000)%60;
+  const min = Math.floor(diff/60000)%60;
+  const hrs = Math.floor(diff/3600000)%24;
+  const days = Math.floor(diff/86400000);
+
+  dEl.textContent = days; hEl.textContent = hrs; mEl.textContent = min; sEl.textContent = sec;
+
+  /* FIX: progress = elapsed / (target - baseline) */
+  const total = Math.max(targetMs - baselineStartMs, 1);
+  const elapsed = Math.max(nowMs - baselineStartMs, 0);
+  let progress = elapsed / total;
+  progress = Math.max(0, Math.min(1, progress)); // clamp
+
+  const r = 96, circ = 2*Math.PI*r; // ≈ 603
+  arc.setAttribute('stroke-dasharray', String(circ.toFixed(1)));
+  arc.setAttribute('stroke-dashoffset', String((circ*(1 - progress)).toFixed(1)));
+  pctEl.textContent = `${Math.round(progress*100)}%`;
+
+  if(diff===0){
+    leftLbl.textContent = 'it’s festival time!';
+    if(!confettiPlayedFor.has(active.id)){
+      launchConfetti();
+      confettiPlayedFor.add(active.id);
+    }
+  }else{
+    leftLbl.textContent = 'time remaining';
+  }
+}
+setInterval(tick, 1000);
+
+/* ---------- Confetti ---------- */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let confettiPieces = []; let confStart = 0;
+function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener('resize', resizeCanvas); resizeCanvas();
+
+function launchConfetti(){
+  confettiPieces = Array.from({length:180}).map(()=>({
+    x: Math.random()*canvas.width, y: -20 - Math.random()*80,
+    w: 6 + Math.random()*6, h: 10 + Math.random()*12,
+    r: Math.random()*Math.PI, v: 2 + Math.random()*3,
+    spin: (Math.random()-.5)*0.2,
+    col: Math.random()<.5
+      ? getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+      : getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim()
+  }));
+  confStart = performance.now();
+  requestAnimationFrame(animateConfetti);
+}
+function animateConfetti(t){
+  if(!confStart) return;
+  const elapsed = t - confStart;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettiPieces.forEach(p=>{
+    p.y += p.v; p.r += p.spin; p.x += Math.sin(p.y*0.01)*0.8;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    ctx.restore();
+  });
+  confettiPieces = confettiPieces.filter(p=> p.y < canvas.height + 30);
+  if(elapsed < 6000 && confettiPieces.length){ requestAnimationFrame(animateConfetti); }
+  else{ ctx.clearRect(0,0,canvas.width,canvas.height); confStart = 0; }
+}
+
+/* ---------- Share ---------- */
+document.getElementById('shareBtn').addEventListener('click', async()=>{
+  const f = festivals.find(x=>x.id===sel.value);
+  const msg = `Countdown to ${f.title} — ${f.bs} (AD ${formatAD(new Date(f.adISO))})`;
+  if(navigator.share){ try{ await navigator.share({title:'Nepali Festival Countdown', text:msg, url:location.href}); }catch{} }
+  else{ navigator.clipboard?.writeText(msg);
+        const btn = document.getElementById('shareBtn'); const old = btn.textContent;
+        btn.textContent = 'Copied!'; setTimeout(()=> btn.textContent = old, 1400); }
+});
+
+/* initial start */
+tick();
+</script>
+</body>
+</html>
